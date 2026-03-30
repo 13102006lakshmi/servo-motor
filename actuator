@@ -1,0 +1,21 @@
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setmode(GPIO.BCM)
+servo = 18
+
+GPIO.setup(servo, GPIO.OUT)
+pwm = GPIO.PWM(servo, 50)  # 50Hz
+pwm.start(0)
+
+try:
+    while True:
+        pwm.ChangeDutyCycle(7)  # Move to 90°
+        time.sleep(1)
+
+        pwm.ChangeDutyCycle(12) # Move to 180°
+        time.sleep(1)
+
+except KeyboardInterrupt:
+    pwm.stop()
+    GPIO.cleanup()
